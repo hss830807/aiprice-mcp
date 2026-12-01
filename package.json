@@ -1,0 +1,59 @@
+{
+  "name": "aiprice-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for live AI subscription and LLM API relay prices: card-shop (卡网) lowest prices and official regional prices from AIPrice (aiprice.club), API relay rankings and per-model relay prices from TokenPrice (tokenprice.cc).",
+  "type": "module",
+  "bin": {
+    "aiprice-mcp": "bin/aiprice-mcp.js"
+  },
+  "main": "src/server.js",
+  "exports": {
+    ".": "./src/server.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node bin/aiprice-mcp.js",
+    "test": "node test/smoke.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.4.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.4.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "chatgpt-plus",
+    "claude",
+    "gemini",
+    "grok",
+    "api-relay",
+    "llm-pricing",
+    "price-comparison",
+    "aiprice",
+    "tokenprice",
+    "卡网",
+    "中转站"
+  ],
+  "homepage": "https://github.com/AIprice-club/aiprice-mcp#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AIprice-club/aiprice-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/AIprice-club/aiprice-mcp/issues"
+  },
+  "license": "MIT",
+  "author": "AIprice-club"
+}

@@ -14,7 +14,7 @@ export async function loadProductCatalog() {
   try {
     const md = await fetchText(INDEX_MD);
     const doc = parseDoc(md);
-    const rows = firstTable(findSection(doc, '各商品卡网最低价')?.body);
+    const rows = firstTable(findSection(doc, '各商品卡网参考价', '各商品卡网最低价')?.body);
     if (rows.length) {
       return {
         source: INDEX_MD,
@@ -40,7 +40,7 @@ export async function loadProductCatalog() {
   }
   const txt = await fetchText(LLMS_TXT);
   const doc = parseDoc(txt);
-  const rows = firstTable(findSection(doc, '当前卡网最低价')?.body);
+  const rows = firstTable(findSection(doc, '当前卡网参考价', '当前卡网最低价')?.body);
   if (!rows.length) throw new Error('Could not parse the AIPrice product list (商品清单解析失败)');
   return {
     source: LLMS_TXT,
